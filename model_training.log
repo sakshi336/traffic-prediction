@@ -1,0 +1,4 @@
+Model saved to models/traffic_model.joblib
+MAE: 5.664920249653259
+RMSE: 8.28554156313588
+R2: 0.8921563746710933
