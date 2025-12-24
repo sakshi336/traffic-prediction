@@ -77,10 +77,20 @@ elif page == "Prediction & Optimization":
     st.title("🔮 Prediction & Optimization")
     
     if model is None:
-        st.error("Model not found. Please train the model first.")
-    else:
-        st.subheader("Real-time Prediction Interface")
+        st.warning("⚠️ Model not found. Training model now... (This happens once on first deploy)")
+        with st.spinner("Training model on new data..."):
+            from src.model import train_model
+            model, metrics = train_model()
+        st.success(f"✅ Model trained! R² Score: {metrics['r2']:.2f}")
+    
+    if model is None:
+        # Fallback if training failed
+        st.error("Model could not be loaded or trained.")
+        st.stop()
         
+    st.subheader("Real-time Prediction Interface")
+    
+    with st.container():
         col1, col2, col3 = st.columns(3)
         
         with col1:
